@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>FCB8 – Tải ứng dụng</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}body{min-height:100vh;overflow:hidden;background:#190d2d;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}.container{position:absolute;inset:0;background:url('/assets/interaction/h5.jpg') no-repeat center center/cover;cursor:pointer}@media(min-width:1024px){.container{width:430px;height:932px;inset:50% auto auto 50%;transform:translate(-50%,-50%);border-radius:24px;box-shadow:0 8px 32px #0003;overflow:hidden}}.download-btn{position:absolute;left:50%;top:80%;transform:translate(-50%,-50%);padding:16px 48px;font-size:1.5rem;color:#fff;background:#ff4d4f;border:0;border-radius:32px;cursor:pointer;box-shadow:0 4px 16px #0003}@media(min-width:768px){.download-btn{font-size:2rem;padding:20px 64px}}.telegram-float{position:fixed;right:24px;top:50%;z-index:2;width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#25a5e6;color:#fff;box-shadow:0 4px 14px #0003;transform:translateY(-50%);text-decoration:none}.telegram-float svg{width:30px;height:30px;fill:currentColor}.telegram-float:hover{background:#0879d9}@media(max-width:600px){.telegram-float{right:14px;width:50px;height:50px}}
+</style>
+</head>
+<body>
+<div class="container" id="download-surface" role="button" tabindex="0" aria-label="Tải ứng dụng FCB8"></div>
+<a class="telegram-float" href="https://t.me/c_vn123" target="_blank" rel="nofollow noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 4.4 18.6 19c-.2 1-.8 1.2-1.6.8l-4.4-3.3-2.1 2c-.2.2-.4.4-.8.4l.3-4.5 8.2-7.4c.4-.4-.1-.6-.6-.2L7.5 13.2 3.2 11.9c-.9-.3-.9-.9.2-1.3L20.1 4c.8-.3 1.8.2 1.6.4Z"></path></svg></a>
+<a id="ios-link" href="https://app.adjust.com/242qxzlg" rel="nofollow" hidden></a><a id="android-link" href="https://app.adjust.com/1pi158ci?redirect=https%3A%2F%2Fvn123.blog%2Fsetup_pkgs%2FVN123-release.apk" rel="nofollow" hidden></a>
+<script>
+(() => {
+  const iosUrl = 'https://app.adjust.com/242qxzlg';
+  const androidUrl = 'https://app.adjust.com/1pi158ci?redirect=https%3A%2F%2Fvn123.blog%2Fsetup_pkgs%2FVN123-release.apk';
+  const ua = navigator.userAgent || '';
+  const platform = navigator.platform || '';
+  const touchPoints = navigator.maxTouchPoints || 0;
+  const isIOS = /iPad|iPhone|iPod/i.test(ua) || (platform === 'MacIntel' && touchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  const surface = document.getElementById('download-surface');
+  function fitDesktopCard() {
+    if (window.innerWidth >= 1024) {
+      const scale = Math.min(1, Math.max(0.1, (window.innerHeight - 24) / 932));
+      surface.style.transform = `translate(-50%,-50%) scale(${scale})`;
+    } else {
+      surface.style.transform = '';
+    }
+  }
+  fitDesktopCard();
+  window.addEventListener('resize', fitDesktopCard);
+  function chooseDownload() {
+    if (isIOS) { window.location.href = iosUrl; return; }
+    if (isAndroid) { window.location.href = androidUrl; return; }
+    const input = prompt('Vui lòng nhập loại tải xuống: IOS hoặc ANDROID');
+    if (!input) return;
+    const type = input.trim().toUpperCase();
+    if (type === 'IOS') window.location.href = iosUrl;
+    else if (type === 'ANDROID') window.location.href = androidUrl;
+    else alert('Vui lòng nhập đúng: IOS hoặc ANDROID');
+  }
+  if (isIOS || isAndroid) chooseDownload();
+  surface.addEventListener('click', chooseDownload);
+  surface.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); chooseDownload(); } });
+})();
+</script>
+</body></html>
